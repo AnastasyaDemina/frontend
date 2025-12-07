@@ -1,0 +1,220 @@
+/* CSS Animations for Courses Table */
+
+/* Анимация появления строк */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.table-row {
+  animation: fadeInUp 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.table-row:nth-child(1) { animation-delay: 0.1s; }
+.table-row:nth-child(2) { animation-delay: 0.2s; }
+.table-row:nth-child(3) { animation-delay: 0.3s; }
+.table-row:nth-child(4) { animation-delay: 0.4s; }
+.table-row:nth-child(5) { animation-delay: 0.5s; }
+
+/* Анимация бейджей */
+.badge {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Анимация прогресс-бара */
+.progress-bar {
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Анимация кнопок */
+.action-button {
+  transition: all 0.2s ease;
+  transform-origin: center;
+}
+
+.action-button:hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.action-button:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Анимация загрузки таблицы */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton-row {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Анимация поиска */
+.search-input:focus {
+  animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(67, 97, 238, 0);
+  }
+}
+
+/* Анимация фильтров */
+.filter-dropdown {
+  transition: all 0.3s ease;
+  transform-origin: top;
+}
+
+.filter-dropdown:hover {
+  transform: scale(1.02);
+}
+
+/* Анимация сортировки */
+.sort-icon {
+  transition: transform 0.3s ease;
+}
+
+.sort-icon.asc {
+  transform: rotate(0deg);
+}
+
+.sort-icon.desc {
+  transform: rotate(180deg);
+}
+
+/* Анимация появления статистики */
+.stats-card {
+  animation: slideInFromLeft 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.stats-card:nth-child(1) { animation-delay: 0.1s; }
+.stats-card:nth-child(2) { animation-delay: 0.2s; }
+.stats-card:nth-child(3) { animation-delay: 0.3s; }
+.stats-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Анимация пагинации */
+.pagination-button {
+  transition: all 0.3s ease;
+}
+
+.pagination-button:hover {
+  background: linear-gradient(45deg, #4361ee, #3a0ca3);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Анимация пустого состояния */
+.empty-state {
+  animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Анимация ховера на таблице */
+.table-hover-row {
+  transition: all 0.3s ease;
+}
+
+.table-hover-row:hover {
+  background-color: rgba(67, 97, 238, 0.05) !important;
+  transform: translateX(4px);
+}
+
+/* Анимация обновления данных */
+.data-update {
+  animation: highlightUpdate 1.5s ease;
+}
+
+@keyframes highlightUpdate {
+  0%, 100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: rgba(74, 222, 128, 0.2);
+  }
+}
+
+/* Анимация загрузки ячеек */
+.cell-loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.cell-loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Анимация плавного скролла */
+.smooth-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Анимация тени при скролле */
+.scroll-shadow {
+  transition: box-shadow 0.3s ease;
+}
+
+.scroll-shadow.scrolled {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
